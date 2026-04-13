@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💌</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #ffd1dc, #fff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* amplop */
+#envelope-container {
+    text-align: center;
+    cursor: pointer;
+}
+
+#envelope {
+    font-size: 220px; /* 2x */
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+#open-text {
+    margin-top: 15px;
+    font-size: 32px; /* 2x */
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+/* surat */
+#letter {
+    display: none;
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 25px;
+    width: 500px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    animation: fadeIn 0.8s ease;
+}
+
+h2 {
+    font-size: 48px; /* 2x */
+}
+
+p {
+    font-size: 30px; /* 2x */
+    line-height: 1.6;
+}
+
+/* tombol */
+button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 26px; /* 2x */
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background: #ff9eb5;
+    color: white;
+}
+
+/* pilihan */
+#choice {
+    display: none;
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+}
+
+.choice-btn {
+    margin: 15px;
+}
+
+/* animasi */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- amplop -->
+<div id="envelope-container">
+    <div id="envelope">💌</div>
+    <div id="open-text">OPEN THIS</div>
+</div>
+
+<!-- surat -->
+<div id="letter">
+    <h2>I'm Sorry 🌸</h2>
+    <p>
+    Hi Nasya, aku mau minta maaf ya kalau first date kemarin nggak berjalan dengan baik.
+    Mungkin aku terlalu nervous dan belum bisa jadi versi terbaik dari diriku.
+	Mungkin aku kebanyakan liatin repostan kamu.. dan tanpa sadar aku jadi ngikutin itu karena mau buat kamu terkesan🥲. Ada repost kamu yang nunjukin klo kamu suka cowok yang pembahasannya deep and informative jadi aku kinda try to be like that 🥲🥲.
+	You've done nothing wrong yah. I am also still learning right now in relationship 🥹. Mungkin kamu akan liat aku banyak kurangnya dan ada beberapa ketidak cocokan. Cuma aku harap kamu bisa kasih tau aku supaya aku juga bisa berubah. I hope i could still text you. We can take things veryyy slowlyy. I don't mind yah ☺️
+    </p>
+
+    <p>
+    And for being really honest i felt really happy yesterday during our date. You are so fun and easy to talk hehe
+    </p>
+
+    <button onclick="nextStep()">Next</button>
+</div>
+
+<!-- pilihan -->
+<div id="choice">
+    <h2 style="font-size:48px;">So if it still possible could we keep texting? 🥺</h2>
+    <button class="choice-btn" onclick="yes()">Yes </button>
+    <button class="choice-btn" onclick="yes()">Yes
+</div>
+
+<!-- musik -->
+<audio id="bg-music" loop>
+    <source src="lagu-kamu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const envelopeContainer = document.getElementById("envelope-container");
+const envelope = document.getElementById("envelope");
+const openText = document.getElementById("open-text");
+const letter = document.getElementById("letter");
+const choice = document.getElementById("choice");
+const music = document.getElementById("bg-music");
+
+// buka amplop + play musik
+envelopeContainer.onclick = () => {
+    envelope.style.transform = "scale(1.5)";
+    envelope.style.opacity = "0";
+    openText.style.opacity = "0";
+
+    music.play();
+
+    setTimeout(() => {
+        envelopeContainer.style.display = "none";
+        letter.style.display = "block";
+    }, 500);
+};
+
+// next
+function nextStep() {
+    letter.style.display = "none";
+    choice.style.display = "block";
+}
+
+// hasil
+function yes() {
+    document.body.innerHTML = "<h1 style='font-size:60px;'>Yay 💖 Aku janji bakal lebih baik 😊</h1>";
+}
+</script>
+
+</body>
+</html>
